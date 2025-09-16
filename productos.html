@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Papelería - Productos</title>
+    <style>
+    :root{
+        --bg:#f4f7fb;
+        --card:#ffffff;
+        --muted:#6b7280;
+        --accent:#0ea5a4;
+        --shadow: 0 6px 18px rgba(16,24,40,0.08);
+        font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:#0f172a}
+    header{background:linear-gradient(90deg,#06b6d4, #7c3aed);color:white;padding:28px 20px}
+    .container{max-width:1100px;margin:20px auto;padding:0 16px}
+    .top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:56px;height:56px;border-radius:8px;background:white;display:flex;align-items:center;justify-content:center;color:#7c3aed;font-weight:700}
+    h1{margin:0;font-size:20px}
+    p.lead{margin:0;opacity:0.92}
+
+    .controls{display:flex;gap:12px;align-items:center}
+    .search{padding:8px 12px;border-radius:8px;border:1px solid #e6edf3;background:white;min-width:220px}
+    .filter{padding:8px 12px;border-radius:8px;border:1px solid #e6edf3;background:white}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px;margin-top:20px}
+    .card{background:var(--card);border-radius:12px;padding:12px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
+    .thumb{height:140px;border-radius:8px;display:block;overflow:hidden;background:#eef2f7;display:flex;align-items:center;justify-content:center}
+    .thumb img{max-width:100%;max-height:100%;object-fit:contain}
+    .title{font-weight:700;margin:0;font-size:15px}
+    .desc{margin:0;color:var(--muted);font-size:13px}
+    .price-row{display:flex;align-items:center;justify-content:space-between}
+    .price{font-weight:800;color:#111827}
+    .old{font-size:12px;color:var(--muted);text-decoration:line-through}
+    .btn{padding:8px 10px;border-radius:8px;border:0;background:var(--accent);color:white;font-weight:600;cursor:pointer}
+    .btn.secondary{background:#e6eef0;color:#064e4e}
+
+    footer{max-width:1100px;margin:28px auto 80px;padding:0 16px;color:var(--muted)}
+
+    /* tiny responsive */
+    @media (max-width:520px){.top{flex-direction:column;align-items:flex-start}.controls{width:100%;justify-content:space-between}.search{flex:1;margin-right:8px}}
+</style>
+</head>
+<body>
+    <header>
+        <div class="container top">
+            <div class="brand">
+        <div class="logo">P</div>
+        <div>
+          <h1>Papelería PCYU</h1>
+          <p class="lead">Productos seleccionados para estudiantes y oficina</p>
+        </div>
+      </div>
+      <div class="controls">
+        <input id="search" class="search" placeholder="Buscar producto (ej. cuaderno, bolígrafo)..." />
+        <select id="filter" class="filter">
+          <option value="all">Todas las categorías</option>
+          <option value="escritura">Escritura</option>
+          <option value="papel">Papel y cuadernos</option>
+          <option value="organizacion">Organización</option>
+          <option value="arte">Arte</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+<main class="container">
+    <section class="grid" id="products">
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <small>© 2025 Papelería El Rincón — Direción: Calle Falsa 123, Tu Ciudad — Tel: (000) 000-0000</small>
+    </div>
+</footer>
+
+<script>
+    const PRODUCTS = [
+        {id:1, name:"Cuaderno toystory 100 hojas", desc:"Cuaderno rayado, tapa dura, 100 hojas", price:12.50, old:null, category:'papel', img:'https://m.media-amazon.com/images/I/61LgUUgJTRL._AC_SL1000_.jpg'},
+        {id:2, name:"Pack 12 bolígrafos", desc:"Bolígrafos de tinta azul, punta 0.7mm", price:8.00, old:9.50, category:'escritura', img:'https://comercialpapelera.com.co/tienda/6228-large_default/esfero-cristal-azul-x12-und-bic.jpg'},
+        {id:3, name:"Marcadores fluorescentes x4", desc:"Colores surtidos, punta biselada", price:5.25, old:null, category:'escritura', img:'https://www.productosdequa.com/wp-content/uploads/2023/01/040335.webp'},
+        {id:4, name:"Carpetas plásticas A4", desc:"Juego 3 unidades, colores surtidos", price:10.00, old:null, category:'organizacion', img:'https://http2.mlstatic.com/D_NQ_NP_766258-MCO76308525837_052024-O.webp'},
+        {id:5, name:"Juego de acuarelas 12 colores", desc:"Pastillas de acuarela con pincel", price:18.90, old:22.00, category:'arte', img:'https://util.com.pe/cdn/shop/files/SET_DE_ACUARELAS_KUM_X_12_COLORES_4.png?v=1753117797&width=1445'},
+        {id:6, name:"Resaltadores x4", desc:"Tinta indeleble, colores neón", price:6.30, old:null, category:'escritura', img:'https://media.falabella.com/falabellaCO/122931223_01/w=1500,h=1500,fit=pad'},
+        {id:7, name:"Pegante en barra 40g", desc:"Ideal para papel y cartulina", price:2.75, old:null, category:'organizacion', img:'https://www.suescun.com.co/wp-content/uploads/2021/06/10117.jpg'},
+        {id:8, name:"Tijeras escolar 13cm", desc:"Cuchilla segura para uso escolar", price:4.50, old:null, category:'organizacion', img:'https://static.wixstatic.com/media/45ce85_970595eeb0764ba6bf9a7bfbdc3911f6~mv2.jpg/v1/fill/w_253,h_199,al_c,q_80,enc_avif,quality_auto/45ce85_970595eeb0764ba6bf9a7bfbdc3911f6~mv2.jpg'},
+        {id:9, name:"Set lápices grafito 6u", desc:"2B/HB/B/4B/6B/8B con borrador", price:7.20, old:null, category:'arte', img:'https://www.faber-castell.com.co/-/media/Products/Product-Repository/CASTELL-9000/24-24-01-Pencil/119063-Graphite-pencil-CASTELL-9000-tin-of-6/Images/119063_10_PM3.ashx?bc=ffffff&as=0&h=900&w=900&sc_lang=es-CO&hash=3261B1116EC94E27D5D3EDBC2F05A618'},
+        {id:10, name:"Block de hojas A4 80g 50 hojas", desc:"Papel multiuso para impresora y notas", price:9.00, old:11.00, category:'papel', img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRvN6bHv_mCzFN8hoSLLwZHH--WrLPF6uwatw&s'}
+    ];
+
+    const productsEl = document.getElementById('products');
+    const searchEl = document.getElementById('search');
+    const filterEl = document.getElementById('filter');
+
+    function render(list){
+        productsEl.innerHTML = '';
+        if(list.length === 0){
+        productsEl.innerHTML = '<div style="grid-column:1/-1;padding:24px;background:#fff;border-radius:10px;box-shadow:var(--shadow)">No se encontraron productos.</div>';
+        return;
+    }
+    list.forEach(p=>{
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.innerHTML = `
+            <div class="thumb"><img src="${p.img}" alt="${p.name}" loading="lazy"/></div>
+            <div>
+            <h3 class="title">${p.name}</h3>
+            <p class="desc">${p.desc}</p>
+          </div>
+          <div class="price-row">
+            <div>
+              <div class="price">$${p.price.toFixed(2)}</div>
+              ${p.old ? `<div class="old">$${p.old.toFixed(2)}</div>` : ''}
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end">
+              <button class="btn" onclick="addToCart(${p.id})">Añadir</button>
+              <button class="btn secondary" onclick="view(${p.id})">Ver</button>
+            </div>
+          </div>
+        `;
+        productsEl.appendChild(card);
+      })
+    }
+
+    function addToCart(id){
+      const p = PRODUCTS.find(x=>x.id===id);
+      alert(`Agregaste al carrito: ${p.name} (Precio: $${p.price.toFixed(2)})`);
+    }
+    function view(id){
+      const p = PRODUCTS.find(x=>x.id===id);
+      alert(`Producto: ${p.name}\n\n${p.desc}\nPrecio: $${p.price.toFixed(2)}`);
+    }
+
+    function applyFilters(){
+      const q = searchEl.value.trim().toLowerCase();
+      const cat = filterEl.value;
+      let list = PRODUCTS.filter(p=>{
+        const matchesQ = !q || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q);
+        const matchesCat = cat === 'all' || p.category === cat;
+        return matchesQ && matchesCat;
+      });
+      render(list);
+    }
+
+    searchEl.addEventListener('input', applyFilters);
+    filterEl.addEventListener('change', applyFilters);
+
+    // render inicial
+    render(PRODUCTS);
+  </script>
+</body>
+</html>

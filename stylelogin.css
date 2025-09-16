@@ -1,0 +1,132 @@
+/* estilos para la pagina web */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* estilos para el body*/
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: #f0f0f0;
+}
+
+a[href="inicio.html"] {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    text-decoration: none;
+    background-color: #e0f2f1;
+    color: #13afdf;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 14px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.3s ease;
+    z-index: 1000;
+}
+
+a[href="inicio.html"]:hover {
+    background-color: #b2dfdb;
+}
+
+.volver{
+    display: flex;
+    position: left;
+}
+.container {
+    display: flex;
+    flex-direction: row; 
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    overflow: hidden;
+    max-width: 900px;
+    width: 100%;
+}
+
+.imagenlogin {
+    flex: 1;
+    background-color: #e0e0e0;
+}
+
+.imagenlogin img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* estilos para el formulario */
+.form {
+    flex: 1;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background-color: #ffffff;
+}
+
+.form h1 {
+    margin-bottom: 30px;
+    color: #333;
+    font-size: 32px;
+    text-align: center;
+}
+
+.form label {
+    margin: 10px 0 5px;
+    font-weight: bold;
+    color: #555;
+}
+
+.form input {
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    width: 100%;
+}
+
+.form a {
+    text-align: right;
+    margin-bottom: 20px;
+    font-size: 14px;
+    color: #0066cc;
+    text-decoration: none;
+    display: block;
+}
+
+.form a:hover {
+    text-decoration: underline;
+}
+
+.form button {
+    padding: 10px;
+    background-color: #007bff;
+    border: none;
+    color: white;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100%;
+}
+
+.form button:hover {
+    background-color: #0056b3;
+}
+
+/* estilos para ajuste a patallas pequeñas*/
+@media screen and (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .imagenlogin {
+        display: none;
+    }
+}

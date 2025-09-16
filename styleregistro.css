@@ -1,0 +1,112 @@
+/* estilos para el fondo */
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #e0f7fa, #4e98ec);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* estilos enlace volver */
+a[href="inicio.html"] {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    text-decoration: none;
+    background-color: #e0f2f1;
+    color: #004d40;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 14px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.3s ease;
+    z-index: 1000;
+}
+
+a[href="inicio.html"]:hover {
+    background-color: #b2dfdb;
+}
+
+/* estilos para formulario de registro */
+form {
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+    width: 90%;
+    max-width: 500px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* estilos para los inputs y select */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="tel"],
+
+select {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 14px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* estilo par icono del ojo para ver contraseña */
+span[onclick*="togglePassword"] {
+    font-size: 16px;
+    color: #00796b;
+}
+
+div[style*="position: relative"] {
+    position: relative;
+}
+
+/* estilos para botón registro */
+button[type="submit"] {
+    background-color: #00796b;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button[type="submit"]:hover {
+    background-color: #004d40;
+}
+
+/* Términos y condiciones */
+.terminos-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+}
+
+.terminos-container a {
+    color: #00796b;
+    text-decoration: underline;
+}
+
+/* Etiquetas */
+label {
+    font-weight: bold;
+    font-size: 14px;
+    color: #333;
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+    form {
+        padding: 20px;
+    }
+}
